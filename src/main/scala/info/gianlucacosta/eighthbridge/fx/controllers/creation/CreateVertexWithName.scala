@@ -3,64 +3,48 @@ package info.gianlucacosta.eighthbridge.fx.controllers.creation
 import info.gianlucacosta.eighthbridge.facets.HasName
 import info.gianlucacosta.eighthbridge.fx.{GraphCanvasController, VisualVertex}
 import scalafx.geometry.Point2D
+import info.gianlucacosta.helios.reflection.AnyRefUtils._
 
 trait CreateVertexWithName
   extends GraphCanvasController {
   /**
-   * The first index used when creating vertexes
+   * The first index used when creating vertex names.
    */
-  protected val firstNameIndex =
+  protected val firstIndex =
     1
 
   override def addVertex(center: Point2D): Unit = {
-    //TODO! Consider a more efficient solution!
-    val existingNames: Set[String] =
-      graph
-        .vertexes
-        .collect {
-          case vertexWithName: VisualVertex with HasName =>
-            vertexWithName.name
-        }
+    val name =
+      Stream
+        .from(firstIndex)
+        .map(getVertexName)
+        .find(newName =>
+          graph
+            .vertexes
+            .forall(
+              !_.safeAs[HasName]
+                .exists(_.name == newName)
+            )
+        )
+        .get
 
-    var currentIndex =
-      firstNameIndex
+    val newVertex =
+      createNamedVertex(center, name)
 
-    while (true) {
-      val currentName =
-        getVertexName(currentIndex)
-
-      if (!existingNames.contains(currentName)) {
-        val newVertex =
-          createNamedVertex(center, currentName)
-
-        graph =
-          graph.addVertex(
-            newVertex
-          )
-
-        return
-      }
-
-      currentIndex +=
-        1
-    }
+    graph =
+      graph.addVertex(
+        newVertex
+      )
   }
 
   /**
-   * Given a vertex index, returns the vertex name
-   *
-   * @param index
-   * @return
+   * Given a vertex index, returns the vertex name.
    */
   protected def getVertexName(index: Int): String =
     s"V${index}"
 
   /**
-   * Actually instantiate the vertex
-   *
-   * @param center
-   * @param name
-   * @return
+   * Actually instantiates the vertex.
    */
   protected def createNamedVertex(center: Point2D, name: String): VisualVertex with HasName
 }
