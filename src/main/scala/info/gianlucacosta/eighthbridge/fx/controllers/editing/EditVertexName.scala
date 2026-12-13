@@ -41,7 +41,6 @@ trait EditVertexName
             namedVertex.name
         }
 
-    //TODO: consider replacing these require() with mere IllegalArgumentException's
     require(
       !otherVertexNames.contains(newName),
       "The vertex name must be unique!"
