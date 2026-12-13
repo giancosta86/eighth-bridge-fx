@@ -6,17 +6,17 @@ import info.gianlucacosta.eighthbridge.fx.{GraphAdjuster, GraphCanvas, VisualArc
 
 class VerticalTreeLayout(
                           minHorizontalGap: Double =
-                          40,
+                            40,
                           verticalGap: Double =
-                          60,
+                            60,
                           leftPadding: Double =
-                          15,
+                            15,
                           topPadding: Double =
-                          15,
+                            15,
                           rootSorter: RootSorter =
-                          DefaultRootSorter,
+                            DefaultRootSorter,
                           successorSorter: SuccessorSorter =
-                          DefaultSuccessorSorter
+                            DefaultSuccessorSorter
                         ) extends GraphAdjuster {
 
   private var bandByVertex: Map[VisualVertex, Double] =

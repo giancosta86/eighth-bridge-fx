@@ -2,13 +2,13 @@ package info.gianlucacosta.eighthbridge.fx.linknodes.plain
 
 import info.gianlucacosta.eighthbridge.Link
 import info.gianlucacosta.eighthbridge.directed.Arc
-import info.gianlucacosta.eighthbridge.facets.Barbs
+import info.gianlucacosta.eighthbridge.directed.Barbs
 import info.gianlucacosta.eighthbridge.fx.facets.HasHandles
 import info.gianlucacosta.eighthbridge.fx.linknodes.plain.PlainLinkNode.getActualBarbs
 import info.gianlucacosta.eighthbridge.fx.{GraphCanvas, LinkHandle, LinkNode, VertexNode, VisualLink}
 import info.gianlucacosta.helios.fx.geometry.Delta2D
 import info.gianlucacosta.helios.fx.geometry.bottomright.Point2DExtension
-import info.gianlucacosta.helios.reflection._
+import info.gianlucacosta.helios.reflection.AnyRefUtils._
 import scalafx.Includes._
 import scalafx.beans.binding.Bindings
 import scalafx.geometry.Point2D

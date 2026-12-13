@@ -13,6 +13,7 @@ trait CreateVertexWithName
     1
 
   override def addVertex(center: Point2D): Unit = {
+    //TODO! Consider a more efficient solution!
     val existingNames: Set[String] =
       graph
         .vertexes

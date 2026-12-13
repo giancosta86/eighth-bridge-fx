@@ -4,7 +4,8 @@ import info.gianlucacosta.eighthbridge.{Graph, Link, Vertex}
 import info.gianlucacosta.helios.facets.SettableFacet._
 
 package object facets {
-  //TODO! Move this to EighthBridge's core!
+  //TODO! Move this to EighthBridge's core! -> probably, a method of Graph itself
+  //TODO! Add included and excluded facets, for both vertex and link!
   implicit class GraphExtensions[SourceV <: Vertex, SourceL <: Link](
      self: Graph[SourceV, SourceL]
    ) {

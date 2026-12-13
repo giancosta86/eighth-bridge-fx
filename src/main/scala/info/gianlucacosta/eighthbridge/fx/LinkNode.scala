@@ -3,7 +3,7 @@ package info.gianlucacosta.eighthbridge.fx
 import info.gianlucacosta.eighthbridge.facets.{HasSelected, HasStyleClasses}
 import info.gianlucacosta.helios.fx.css.PseudoClasses
 import info.gianlucacosta.helios.fx.geometry.bottomright.HasBottomRight
-import info.gianlucacosta.helios.reflection._
+import info.gianlucacosta.helios.reflection.AnyRefUtils._
 import javafx.beans.property.SimpleObjectProperty
 import scalafx.Includes._
 import scalafx.geometry.Point2D

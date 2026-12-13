@@ -4,7 +4,7 @@ import info.gianlucacosta.eighthbridge.facets.{HasSelected, HasSelectedSettable}
 import info.gianlucacosta.eighthbridge.fx.facets.HasCenterSettable
 import info.gianlucacosta.helios.fx.Includes.extendPoint2D
 import info.gianlucacosta.helios.fx.geometry.Delta2D
-import info.gianlucacosta.helios.reflection._
+import info.gianlucacosta.helios.reflection.AnyRefUtils._
 
 package object fx {
   type VisualGraph =
@@ -28,17 +28,20 @@ package object fx {
     def selectionEmpty: Boolean =
       self.selectedVertexes.isEmpty && selectedLinks.isEmpty
 
-
     def selectAll: VisualGraph =
       self.setSelection(
-        self.vertexes,
-        self.links
+        selectedVertexes=
+          self.vertexes,
+        selectedLinks=
+          self.links
       )
 
     def deselectAll: VisualGraph =
       self.setSelection(
-        Set(),
-        Set()
+        selectedVertexes=
+          Set(),
+        selectedLinks=
+          Set()
       )
 
     def setSelection(

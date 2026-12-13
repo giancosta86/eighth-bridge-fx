@@ -7,9 +7,9 @@ import info.gianlucacosta.helios.fx.geometry.Delta2D
 import scalafx.geometry.Point2D
 
 trait DragLinkLabel extends GraphCanvasController {
-  override def dragLinkLabel(link: VisualLink, currentCenter: Point2D, delta: Delta2D): Unit = {
+  override def dragLinkLabel(link: VisualLink, actualCenter: Point2D, delta: Delta2D): Unit = {
     val updatedCenter =
-      (currentCenter + delta).nonNegative
+      (actualCenter + delta).nonNegative
 
     val updatedLink =
       link

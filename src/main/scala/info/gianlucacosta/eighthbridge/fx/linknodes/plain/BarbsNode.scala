@@ -1,6 +1,6 @@
 package info.gianlucacosta.eighthbridge.fx.linknodes.plain
 
-import info.gianlucacosta.eighthbridge.facets.Barbs
+import info.gianlucacosta.eighthbridge.directed.Barbs
 import info.gianlucacosta.eighthbridge.fx.linknodes.plain.BarbsNode.ArcBarbsExtensions
 import javafx.beans.property.SimpleObjectProperty
 import scalafx.Includes._

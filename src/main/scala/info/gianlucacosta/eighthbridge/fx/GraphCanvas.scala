@@ -1,7 +1,8 @@
 package info.gianlucacosta.eighthbridge.fx
 
 import info.gianlucacosta.eighthbridge.DirectedGraph
-import info.gianlucacosta.eighthbridge.facets.TimestampedGraphDiff
+import info.gianlucacosta.eighthbridge.timestamped.TimestampedGraphDiff
+import info.gianlucacosta.eighthbridge.timestamped.TimestampedGraphUtils._
 import info.gianlucacosta.helios.fx.contexts.{PanContext, ZoomContext}
 import info.gianlucacosta.helios.fx.geometry.bottomright.BottomRightGroup
 import info.gianlucacosta.helios.fx.properties.ReadOnlyProperties

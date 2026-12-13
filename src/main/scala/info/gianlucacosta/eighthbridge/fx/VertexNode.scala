@@ -5,7 +5,7 @@ import info.gianlucacosta.helios.fx.contexts.DragContext
 import info.gianlucacosta.helios.fx.css.PseudoClasses
 import info.gianlucacosta.helios.fx.geometry.bottomright.HasBottomRight
 import info.gianlucacosta.helios.fx.geometry.{Delta2D, Segments}
-import info.gianlucacosta.helios.reflection._
+import info.gianlucacosta.helios.reflection.AnyRefUtils._
 import javafx.beans.property.SimpleObjectProperty
 import scalafx.Includes._
 import scalafx.beans.property.ReadOnlyDoubleProperty

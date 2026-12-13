@@ -13,73 +13,66 @@ trait EditLinkWeightAndCapacity extends EditLink {
     0
 
   def maxValueForCapacity: Weight =
-    Weight.MaxValue
+    Weight.PositiveInfinity
 
-  protected val enforceFiniteCapacity: Boolean
-
-  private def askForInfiniteCapacity(): Option[Boolean] =
-    InputDialogs.askYesNoCancel(
-      message =
-        "Set infinite capacity?",
-      header =
-        "Edit link..."
-    )
-
-  private def askForFiniteCapacity(link: L): Option[Weight] =
+  private def askForCapacity(link: L): Option[Weight] =
     InputDialogs.askForDouble(
       message =
         "Capacity:",
-      initialValue =
-        if (link.capacity.isInfinite)
-          link.weight
-        else
-          link.capacity,
-      minValue =
-        Math.max(minValueForCapacity, link.demand),
-      maxValue =
-        maxValueForCapacity,
       header =
-        "Edit link..."
+        EditLink.Header,
+      minValue =
+        Math.max(
+          link.demand,
+          minValueForCapacity
+        ),
+      maxValue =
+        Math.max(
+          link.demand,
+          maxValueForCapacity
+        ),
+      initialValue =
+        Math.max(
+          minValueForCapacity,
+          Math.min(
+            link.capacity,
+            maxValueForCapacity
+          )
+        )
     )
 
-  private def askForCappedWeight(link: L, updatedCapacity: Weight): Option[Weight] =
+  private def askForWeight(link: L, updatedCapacity: Weight): Option[Weight] =
     InputDialogs.askForDouble(
       message =
         "Weight:",
-      initialValue =
-        link.weight,
+      header =
+        EditLink.Header,
       minValue =
         link.demand,
       maxValue =
         updatedCapacity,
-      header =
-        "Edit link..."
+      initialValue =
+        Math.max(
+          link.demand,
+          Math.min(
+            link.weight,
+            updatedCapacity
+          )
+        )
     )
 
   override protected def doEditLink(link: L): Option[L] = {
-    val updatedCapacity: Option[Weight] =
-      if (enforceFiniteCapacity)
-        askForFiniteCapacity(link)
-      else
-        askForInfiniteCapacity()
-          .flatMap(infiniteCapacity =>
-            if (infiniteCapacity)
-              Some(Weight.PositiveInfinity)
-            else
-              askForFiniteCapacity(link)
-          )
-
-    updatedCapacity
+    askForCapacity(link)
       .flatMap(updatedCapacity => {
-          askForCappedWeight(link, updatedCapacity)
-          .map(newWeight =>
-            link.setWeight(
-              weight =
-                newWeight,
-              capacity =
-                updatedCapacity
+          askForWeight(link, updatedCapacity)
+            .map(newWeight =>
+              link.setWeight(
+                weight =
+                  newWeight,
+                capacity =
+                  Some(updatedCapacity)
+              )
             )
-          )
       })
   }
 }

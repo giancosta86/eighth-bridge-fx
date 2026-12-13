@@ -24,7 +24,7 @@ trait HasHandlesSettable extends TimestampedFacet with HasHandles {
   }
 
   def addHandle(index: Int, handle: LinkHandle): this.type = {
-    val updatedHandles: List[LinkHandle] =
+    val updatedHandles =
       handles.take(index) ++
         List(handle) ++
         handles.drop(index)

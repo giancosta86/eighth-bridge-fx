@@ -9,8 +9,10 @@ trait SetSelection extends GraphCanvasController {
   override def setSelection(selectedVertexes: Set[VisualVertex], selectedLinks: Set[VisualLink]): Unit = {
     graph =
       graph.setSelection(
-        selectedVertexes,
-        selectedLinks
+        selectedVertexes=
+          selectedVertexes,
+        selectedLinks=
+          selectedLinks
       )
   }
 }

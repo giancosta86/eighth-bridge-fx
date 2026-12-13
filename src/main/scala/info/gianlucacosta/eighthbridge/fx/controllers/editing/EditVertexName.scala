@@ -4,14 +4,8 @@ import info.gianlucacosta.eighthbridge.facets.{HasName, HasNameSettable}
 import info.gianlucacosta.eighthbridge.fx.VisualVertex
 import info.gianlucacosta.eighthbridge.fx.controllers.primitive.EditVertex
 import info.gianlucacosta.helios.fx.dialogs.InputDialogs
+import info.gianlucacosta.helios.reflection.AnyRefUtils._
 
-/**
- * Mixin for GraphCanvasController that:
- * <ul>
- * <li>Creates a vertex by assigning it a unique name based on a counter</li>
- * <li>Allows the user to edit such name, ensuring the new name is still unique</li>
- * </ul>
- */
 trait EditVertexName
   extends EditVertex {
 
@@ -19,36 +13,34 @@ trait EditVertexName
     VisualVertex with HasNameSettable
 
   override protected def doEditVertex(vertex: V): Option[V] = {
-    val newNameInput =
-      InputDialogs.askForString("Vertex name:", vertex.name, "Edit vertex...")
+    InputDialogs
+      .askForString(
+        message =
+          "Vertex name:",
+        header =
+          EditVertex.Header,
+        initialValue =
+          vertex.name
+      ).map(newName => {
+        require(
+          newName.nonEmpty,
+          "The vertex name cannot be empty!"
+        )
 
-    if (newNameInput.isEmpty) {
-      return None
-    }
+        val conflictingVertexes =
+          (graph.vertexes - vertex)
+            .filter(
+              _
+                .safeAs[HasName]
+                .exists(_.name == newName)
+            )
 
-    val newName =
-      newNameInput.get
+        require(
+          conflictingVertexes.isEmpty,
+          "The vertex name must be unique!"
+        )
 
-    if (newName.isEmpty) {
-      throw new IllegalArgumentException("The vertex must have a name!")
-    }
-
-    val otherVertexNames =
-      graph
-        .vertexes
-        .collect {
-          case namedVertex: HasName if namedVertex != vertex =>
-            namedVertex.name
-        }
-
-    require(
-      !otherVertexNames.contains(newName),
-      "The vertex name must be unique!"
-    )
-
-    val updatedVertex =
-      vertex.setName(newName)
-
-    Some(updatedVertex)
+        vertex.setName(newName)
+      })
   }
 }

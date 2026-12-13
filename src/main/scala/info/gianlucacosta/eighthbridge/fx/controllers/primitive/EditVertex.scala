@@ -3,6 +3,11 @@ package info.gianlucacosta.eighthbridge.fx.controllers.primitive
 import info.gianlucacosta.eighthbridge.fx.{GraphCanvasController, VisualVertex}
 import info.gianlucacosta.helios.fx.dialogs.Alerts
 
+object EditVertex {
+  val Header: String =
+    "Edit vertex..."
+}
+
 trait EditVertex extends GraphCanvasController {
   type V <:
     VisualVertex
@@ -17,7 +22,12 @@ trait EditVertex extends GraphCanvasController {
         return
       } catch {
         case ex: IllegalArgumentException =>
-          Alerts.showWarning(ex.getMessage, "Edit vertex...")
+          Alerts.showWarning(
+            message =
+              ex.getMessage,
+            header =
+              EditVertex.Header
+          )
       }
     }
 

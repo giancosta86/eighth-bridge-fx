@@ -43,9 +43,7 @@ class GraphCanvasController {
 
   def editVertex(vertex: VisualVertex): Unit = {}
 
-  def editLink(link: VisualLink): Unit = {
-    println("EDITING THE LINK!")
-  }
+  def editLink(link: VisualLink): Unit = {}
 
   def canDrawSelectingArea: Boolean =
     false
@@ -62,7 +60,7 @@ class GraphCanvasController {
 
   def dragLinkHandle(link: VisualLink, linkHandle: LinkHandle, delta: Delta2D): Unit = {}
 
-  def dragLinkLabel(link: VisualLink, currentCenter: Point2D, delta: Delta2D): Unit = {}
+  def dragLinkLabel(link: VisualLink, actualCenter: Point2D, delta: Delta2D): Unit = {}
 
   def resetLinkLabelCenter(link: VisualLink): Unit = {}
 }

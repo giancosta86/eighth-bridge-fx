@@ -8,7 +8,7 @@ import java.net.URL
  * the scene's stylesheet list (via scene.getStylesheets().add()) or as
  * required by your GUI framework.
  */
-object Styles {
+object DefaultStyles {
   val resourceUrl: URL =
     getClass.getResource("Styles.css")
 }
