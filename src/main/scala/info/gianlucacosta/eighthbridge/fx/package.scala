@@ -70,18 +70,5 @@ package object fx {
         .updateVertexes(updatedVertexes)
         .updateLinks(updatedLinks)
     }
-
-    def moveSelectedVertexesBy(delta: Delta2D): VisualGraph = {
-      val movedVertexes: Set[VisualVertex] =
-        self.selectedVertexes.map(vertex =>
-          vertex
-            .asInstanceOf[VisualVertex with HasCenterSettable]
-            .setCenter(
-              (vertex.center + delta).nonNegative
-            )
-        )
-
-      self.updateVertexes(movedVertexes)
-    }
   }
 }
