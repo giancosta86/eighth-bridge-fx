@@ -70,6 +70,7 @@ private class LinkLabel(
           mouseEvent.clickCount match {
             case 2 =>
               onSecondaryDoubleClick()
+              mouseEvent.consume()
 
             case _ =>
           }
