@@ -1,7 +1,7 @@
 package info.gianlucacosta.eighthbridge.fx.linknodes.plain
 
 import info.gianlucacosta.eighthbridge.directed.Barbs
-import info.gianlucacosta.eighthbridge.fx.linknodes.plain.BarbsNode.ArcBarbsExtensions
+import info.gianlucacosta.eighthbridge.fx.linknodes.plain.BarbsNode.BarbsExtensions
 import javafx.beans.property.SimpleObjectProperty
 import scalafx.Includes._
 import scalafx.beans.binding.Bindings
@@ -14,7 +14,7 @@ import java.lang.Math.{cos, sin, sqrt, toRadians}
 private class BarbsNode(
                          initialSourcePoint: Point2D,
                          initialIntersectionPoint: Option[Point2D],
-                         initialArcBarbs: Option[Barbs]
+                         initialBarbs: Option[Barbs]
                        ) extends Group {
   val sourcePoint: ObjectProperty[Point2D] =
     new SimpleObjectProperty[Point2D](initialSourcePoint)
@@ -22,15 +22,15 @@ private class BarbsNode(
   val intersectionPoint: ObjectProperty[Option[Point2D]] =
     new SimpleObjectProperty[Option[Point2D]](initialIntersectionPoint)
 
-  val arcBarbs: ObjectProperty[Option[Barbs]] =
-    new SimpleObjectProperty[Option[Barbs]](initialArcBarbs)
+  val barbs: ObjectProperty[Option[Barbs]] =
+    new SimpleObjectProperty[Option[Barbs]](initialBarbs)
 
   private val sidePoints =
     Bindings.createObjectBinding[Option[(Point2D, Point2D)]](
       () =>
-        arcBarbs().flatMap(arcBarbs =>
+        barbs().flatMap(barbs =>
           intersectionPoint().flatMap(intersectionPoint =>
-            arcBarbs.getSidePoints(
+            barbs.getSidePoints(
               arrowSource =
                 sourcePoint(),
               arrowTarget =
@@ -39,7 +39,7 @@ private class BarbsNode(
           )
         ),
 
-      arcBarbs,
+      barbs,
       intersectionPoint,
       sourcePoint
     )
@@ -85,7 +85,7 @@ private class BarbsNode(
 }
 
 private object BarbsNode {
-  implicit class ArcBarbsExtensions(self: Barbs) {
+  implicit class BarbsExtensions(self: Barbs) {
     def getSidePoints(arrowSource: Point2D, arrowTarget: Point2D): Option[(Point2D, Point2D)] = {
       val barbAngle =
         toRadians(self.angleInDegrees)

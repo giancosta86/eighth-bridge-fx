@@ -75,7 +75,7 @@ class PlainLinkNode(graphCanvas: GraphCanvas, initialLink: VisualLink)
         shaft.lastPointBeforeTargetVertex(),
       initialIntersectionPoint =
         shaft.intersectionWithTargetVertexNode(),
-      initialArcBarbs =
+      initialBarbs =
         getActualBarbs(initialLink)
     ) {
       sourcePoint <==
@@ -84,7 +84,7 @@ class PlainLinkNode(graphCanvas: GraphCanvas, initialLink: VisualLink)
       intersectionPoint <==
         shaft.intersectionWithTargetVertexNode
 
-      arcBarbs <==
+      barbs <==
         Bindings.createObjectBinding(
           () =>
             getActualBarbs(link()),
