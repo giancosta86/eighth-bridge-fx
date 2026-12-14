@@ -7,7 +7,7 @@ import info.gianlucacosta.eighthbridge.fx.facets.HasHandles
 import info.gianlucacosta.eighthbridge.fx.linknodes.plain.PlainLinkNode.getActualBarbs
 import info.gianlucacosta.eighthbridge.fx.{GraphCanvas, LinkHandle, LinkNode, VertexNode, VisualLink}
 import info.gianlucacosta.helios.fx.geometry.Delta2D
-import info.gianlucacosta.helios.fx.geometry.bottomright.Point2DExtension
+import info.gianlucacosta.helios.fx.Includes.extendPoint2D
 import info.gianlucacosta.helios.reflection.AnyRefUtils._
 import scalafx.Includes._
 import scalafx.beans.binding.Bindings
