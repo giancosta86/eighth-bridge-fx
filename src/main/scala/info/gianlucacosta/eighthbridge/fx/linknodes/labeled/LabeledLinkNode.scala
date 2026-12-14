@@ -38,9 +38,12 @@ class LabeledLinkNode(graphCanvas: GraphCanvas, initialLink: VisualLink with Has
           sourceVertexNode.vertex().center
 
         val targetPoint =
-          firstHandlePoint().getOrElse {
-            targetVertexNode.vertex().center
-          }
+          firstHandlePoint()
+            .getOrElse(
+              targetVertexNode
+                .vertex()
+                .center
+            )
 
         Segment(sourcePoint, targetPoint)
           .center
@@ -62,14 +65,6 @@ class LabeledLinkNode(graphCanvas: GraphCanvas, initialLink: VisualLink with Has
       onSecondaryDoubleClick =
         handleSecondaryDoubleClickOnLabel
     ) {
-      text <==
-        Bindings.createStringBinding(
-          () =>
-            link().label,
-
-          link
-        )
-
       center <==
         Bindings.createObjectBinding[Point2D](
           () =>
@@ -79,6 +74,14 @@ class LabeledLinkNode(graphCanvas: GraphCanvas, initialLink: VisualLink with Has
 
           link,
           labelAnchorPoint
+        )
+
+      text <==
+        Bindings.createStringBinding(
+          () =>
+            link().label,
+
+          link
         )
     }
 
