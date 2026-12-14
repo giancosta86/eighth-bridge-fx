@@ -3,14 +3,17 @@ package info.gianlucacosta.eighthbridge.fx
 import info.gianlucacosta.eighthbridge.fx.facets.{HasCenterSettable, HasDimensionSettable}
 import info.gianlucacosta.helios.entities.IntBasedEntity
 import info.gianlucacosta.helios.facets.TimestampedPrototype
+import info.gianlucacosta.helios.fx.geometry.bottomright.HasBottomRight
 import scalafx.geometry.Point2D
 
 class LinkHandle extends TimestampedPrototype
   with IntBasedEntity
   with HasCenterSettable
-  with HasDimensionSettable {
+  with HasDimensionSettable
+  with HasBottomRight {
 
-  def bottomRight: Point2D =
+  @transient
+  lazy val bottomRight: Point2D =
     new Point2D(
       center.x + dimension.width / 2,
       center.y + dimension.height / 2
