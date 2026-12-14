@@ -4,7 +4,6 @@ import info.gianlucacosta.eighthbridge.Link
 import info.gianlucacosta.eighthbridge.directed.Arc
 import info.gianlucacosta.eighthbridge.directed.Barbs
 import info.gianlucacosta.eighthbridge.fx.facets.HasHandles
-import info.gianlucacosta.eighthbridge.fx.linknodes.plain.PlainLinkNode.getActualBarbs
 import info.gianlucacosta.eighthbridge.fx.{GraphCanvas, LinkHandle, LinkNode, VertexNode, VisualLink}
 import info.gianlucacosta.helios.fx.geometry.Delta2D
 import info.gianlucacosta.helios.fx.Includes.extendPoint2D
@@ -14,13 +13,6 @@ import scalafx.Includes._
 import scalafx.beans.binding.Bindings
 import scalafx.beans.property.ReadOnlyObjectProperty
 import scalafx.geometry.Point2D
-
-object PlainLinkNode {
-  def getActualBarbs(link: Link): Option[Barbs] =
-    link
-      .safeAs[Arc]
-      .map(_.barbs)
-}
 
 class PlainLinkNode(graphCanvas: GraphCanvas, initialLink: VisualLink)
   extends LinkNode(graphCanvas, initialLink) {
@@ -76,7 +68,9 @@ class PlainLinkNode(graphCanvas: GraphCanvas, initialLink: VisualLink)
       initialIntersectionPoint =
         shaft.intersectionWithTargetVertexNode(),
       initialBarbs =
-        getActualBarbs(initialLink)
+        initialLink
+          .safeAs[Arc]
+          .map(_.barbs)
     ) {
       sourcePoint <==
         shaft.lastPointBeforeTargetVertex
@@ -87,7 +81,9 @@ class PlainLinkNode(graphCanvas: GraphCanvas, initialLink: VisualLink)
       barbs <==
         Bindings.createObjectBinding(
           () =>
-            getActualBarbs(link()),
+            link()
+              .safeAs[Arc]
+              .map(_.barbs),
 
           link
         )
