@@ -84,6 +84,4 @@ abstract class LinkNode(graphCanvas: GraphCanvas, initialLink: VisualLink)
   override protected def handlePrimaryDoublePressed(mouseEvent: MouseEvent): Unit = {
     controller.editLink(link())
   }
-
-  override def bottomRight: Point2D
 }
