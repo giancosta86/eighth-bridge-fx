@@ -12,8 +12,7 @@ class LinkHandle extends TimestampedPrototype
   with HasDimensionSettable
   with HasBottomRight {
 
-  @transient
-  lazy val bottomRight: Point2D =
+  def bottomRight: Point2D =
     new Point2D(
       center.x + dimension.width / 2,
       center.y + dimension.height / 2
