@@ -23,7 +23,7 @@ object DefaultBackgroundNode {
  * Default, interactive implementation of BackgroundNode
  */
 class DefaultBackgroundNode(graphCanvas: GraphCanvas)
-  extends GraphCanvasNode(graphCanvas) with BackgroundNode with DragContext {
+  extends BackgroundNode(graphCanvas) with DragContext {
 
   private val selectionBounds =
     new SimpleObjectProperty[BoundingBox](

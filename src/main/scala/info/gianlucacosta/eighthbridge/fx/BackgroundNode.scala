@@ -1,3 +1,4 @@
 package info.gianlucacosta.eighthbridge.fx
 
-trait BackgroundNode extends GraphCanvasNode
+abstract class BackgroundNode(graphCanvas: GraphCanvas)
+  extends GraphCanvasNode(graphCanvas)
