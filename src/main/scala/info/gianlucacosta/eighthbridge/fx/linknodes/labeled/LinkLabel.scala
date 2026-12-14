@@ -43,6 +43,19 @@ private class LinkLabel(
       height
     )
 
+  private lazy val _bottomRight: ReadOnlyObjectProperty[Point2D] =
+    ReadOnlyProperties.forObject[Point2D](
+      () =>
+        new Point2D(
+          center().x + width() / 2,
+          center().y + height() / 2
+        ),
+
+      center,
+      width,
+      height
+    )
+
   def bottomRight: Point2D =
     _bottomRight()
 
