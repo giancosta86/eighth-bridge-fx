@@ -25,11 +25,6 @@ object DefaultBackgroundNode {
 class DefaultBackgroundNode(graphCanvas: GraphCanvas)
   extends BackgroundNode(graphCanvas) with DragContext {
 
-  private val selectionBounds =
-    new SimpleObjectProperty[BoundingBox](
-      EmptySelectionBounds
-    )
-
   private val backgroundRectangle =
     new Rectangle {
       styleClass.add("backgroundRectangle")
@@ -46,6 +41,11 @@ class DefaultBackgroundNode(graphCanvas: GraphCanvas)
       height <==
         graphCanvas.height
     }
+
+  private val selectionBounds =
+    new SimpleObjectProperty[BoundingBox](
+      EmptySelectionBounds
+    )
 
   private val selectionRectangle =
     new Rectangle {
