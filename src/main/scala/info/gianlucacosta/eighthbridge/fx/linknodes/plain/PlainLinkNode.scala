@@ -8,9 +8,11 @@ import info.gianlucacosta.eighthbridge.fx.linknodes.plain.PlainLinkNode.getActua
 import info.gianlucacosta.eighthbridge.fx.{GraphCanvas, LinkHandle, LinkNode, VertexNode, VisualLink}
 import info.gianlucacosta.helios.fx.geometry.Delta2D
 import info.gianlucacosta.helios.fx.Includes.extendPoint2D
+import info.gianlucacosta.helios.fx.properties.ReadOnlyProperties
 import info.gianlucacosta.helios.reflection.AnyRefUtils._
 import scalafx.Includes._
 import scalafx.beans.binding.Bindings
+import scalafx.beans.property.ReadOnlyObjectProperty
 import scalafx.geometry.Point2D
 
 object PlainLinkNode {
@@ -110,9 +112,17 @@ class PlainLinkNode(graphCanvas: GraphCanvas, initialLink: VisualLink)
     controller.dragLinkHandle(link(), handle, delta)
   }
 
+  private lazy val _bottomRight: ReadOnlyObjectProperty[Point2D] =
+    ReadOnlyProperties.forObject[Point2D](
+      () =>
+        shaft.handles()
+          .foldLeft(new Point2D(0, 0))((cumulatedPoint, handle) =>
+            cumulatedPoint.mergeToBottomRight(handle.bottomRight)
+          ),
+
+      shaft.handles
+    )
+
   override def bottomRight: Point2D =
-    shaft.handles()
-      .foldLeft(new Point2D(0, 0))((cumulatedPoint, handle) =>
-        cumulatedPoint.mergeToBottomRight(handle.bottomRight)
-      )
+    _bottomRight()
 }

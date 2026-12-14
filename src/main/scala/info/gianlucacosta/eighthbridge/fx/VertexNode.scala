@@ -5,10 +5,11 @@ import info.gianlucacosta.helios.fx.contexts.DragContext
 import info.gianlucacosta.helios.fx.css.PseudoClasses
 import info.gianlucacosta.helios.fx.geometry.bottomright.HasBottomRight
 import info.gianlucacosta.helios.fx.geometry.{Delta2D, Segments}
+import info.gianlucacosta.helios.fx.properties.ReadOnlyProperties
 import info.gianlucacosta.helios.reflection.AnyRefUtils._
 import javafx.beans.property.SimpleObjectProperty
 import scalafx.Includes._
-import scalafx.beans.property.ReadOnlyDoubleProperty
+import scalafx.beans.property.{ReadOnlyDoubleProperty, ReadOnlyObjectProperty}
 import scalafx.geometry.{Dimension2D, Point2D}
 import scalafx.scene.input.MouseEvent
 
@@ -129,9 +130,19 @@ abstract class VertexNode(graphCanvas: GraphCanvas, initialVertex: VisualVertex)
         borderRadius
     )
 
+  private lazy val _bottomRight: ReadOnlyObjectProperty[Point2D] =
+    ReadOnlyProperties.forObject[Point2D](
+        () =>
+          new Point2D(
+            vertex().center.x + width() / 2,
+            vertex().center.y + height() / 2
+          ),
+
+        vertex,
+        width,
+        height
+      )
+
   override def bottomRight: Point2D =
-    new Point2D(
-      vertex().center.x + width() / 2,
-      vertex().center.y + height() / 2
-    )
+    _bottomRight()
 }

@@ -2,10 +2,12 @@ package info.gianlucacosta.eighthbridge.fx.linknodes.labeled
 
 import info.gianlucacosta.helios.fx.contexts.DragContext
 import info.gianlucacosta.helios.fx.geometry.Delta2D
+import info.gianlucacosta.helios.fx.geometry.bottomright.HasBottomRight
+import info.gianlucacosta.helios.fx.properties.ReadOnlyProperties
 import javafx.beans.property.SimpleObjectProperty
 import scalafx.Includes._
 import scalafx.beans.binding.Bindings
-import scalafx.beans.property.ObjectProperty
+import scalafx.beans.property.{ObjectProperty, ReadOnlyObjectProperty}
 import scalafx.geometry.Point2D
 import scalafx.scene.control.Label
 import scalafx.scene.input.{MouseButton, MouseEvent}
@@ -15,7 +17,9 @@ private class LinkLabel(
                          onDrag: LabelDragHandler,
                          onSecondaryDoubleClick: LabelSecondaryDoubleClickHandler
                        )
-  extends Label with DragContext {
+  extends Label
+    with DragContext
+    with HasBottomRight {
   styleClass.add("label")
 
   val center: ObjectProperty[Point2D] =
@@ -40,10 +44,7 @@ private class LinkLabel(
     )
 
   def bottomRight: Point2D =
-    new Point2D(
-      center().x + width() / 2,
-      center().y + height() / 2
-    )
+    _bottomRight()
 
   override protected def handleDrag(deltaFromLatest: Delta2D, event: MouseEvent, startEvent: MouseEvent): Unit = {
     onDrag(deltaFromLatest)
