@@ -3,10 +3,13 @@ package info.gianlucacosta.eighthbridge.fx.linknodes.plain
 import info.gianlucacosta.eighthbridge.fx.LinkHandle
 import info.gianlucacosta.helios.fx.contexts.DragContext
 import info.gianlucacosta.helios.fx.geometry.Delta2D
+import info.gianlucacosta.helios.fx.geometry.bottomright.HasBottomRight
+import info.gianlucacosta.helios.fx.properties.ReadOnlyProperties
 import javafx.beans.property.SimpleObjectProperty
 import scalafx.Includes._
 import scalafx.beans.binding.Bindings
-import scalafx.beans.property.ObjectProperty
+import scalafx.beans.property.{ObjectProperty, ReadOnlyObjectProperty}
+import scalafx.geometry.Point2D
 import scalafx.scene.input.{MouseButton, MouseEvent}
 import scalafx.scene.shape.Ellipse
 
@@ -14,7 +17,10 @@ private class HandleNode(
                           initialHandle: LinkHandle,
                           onRightClick: HandleRightClickHandler,
                           onDrag: HandleDragHandler
-                        ) extends Ellipse with DragContext {
+                        )
+  extends Ellipse
+    with DragContext
+    with HasBottomRight {
   styleClass.add("handle")
 
   val handle: ObjectProperty[LinkHandle] =
@@ -75,4 +81,20 @@ private class HandleNode(
       deltaFromLatest
     )
   }
+
+  private lazy val _bottomRight: ReadOnlyObjectProperty[Point2D] =
+    ReadOnlyProperties.forObject[Point2D](
+      () =>
+        new Point2D(
+          handle().center.x +
+            handle().dimension.width / 2,
+          handle().center.y +
+            handle().dimension.height / 2
+        ),
+
+      handle
+    )
+
+  override def bottomRight: Point2D =
+    _bottomRight()
 }

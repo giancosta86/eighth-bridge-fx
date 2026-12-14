@@ -112,17 +112,6 @@ class PlainLinkNode(graphCanvas: GraphCanvas, initialLink: VisualLink)
     controller.dragLinkHandle(link(), handle, delta)
   }
 
-  private lazy val _bottomRight: ReadOnlyObjectProperty[Point2D] =
-    ReadOnlyProperties.forObject[Point2D](
-      () =>
-        shaft.handles()
-          .foldLeft(new Point2D(0, 0))((cumulatedPoint, handle) =>
-            cumulatedPoint.mergeToBottomRight(handle.bottomRight)
-          ),
-
-      shaft.handles
-    )
-
   override def bottomRight: Point2D =
-    _bottomRight()
+    shaft.bottomRight
 }

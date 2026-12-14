@@ -1,16 +1,20 @@
 package info.gianlucacosta.eighthbridge.fx.linknodes.plain
 
 import info.gianlucacosta.eighthbridge.fx.LinkHandle
+import info.gianlucacosta.helios.fx.Includes.extendPoint2D
+import info.gianlucacosta.helios.fx.geometry.bottomright.HasBottomRight
+import info.gianlucacosta.helios.fx.properties.ReadOnlyProperties
 import javafx.beans.property.SimpleObjectProperty
 import scalafx.Includes._
-import scalafx.beans.property.ObjectProperty
+import scalafx.beans.property.{ObjectProperty, ReadOnlyObjectProperty}
+import scalafx.geometry.Point2D
 import scalafx.scene.Group
 
 private class HandleNodeGroup(
                                initialHandles: List[LinkHandle],
                                onHandleRightClick: HandleRightClickHandler,
                                onHandleDrag: HandleDragHandler
-                             ) extends Group {
+                             ) extends Group with HasBottomRight {
   val handles: ObjectProperty[List[LinkHandle]] =
     new SimpleObjectProperty[List[LinkHandle]]
 
@@ -72,4 +76,18 @@ private class HandleNodeGroup(
 
   handles() =
     initialHandles
+
+  private lazy val _bottomRight: ReadOnlyObjectProperty[Point2D] =
+    ReadOnlyProperties.forObject[Point2D](
+      () =>
+        handleNodes()
+          .foldLeft(new Point2D(0, 0))((cumulatedPoint, handleNode) =>
+            cumulatedPoint.mergeToBottomRight(handleNode.bottomRight)
+          ),
+
+      handleNodes
+    )
+
+  override def bottomRight: Point2D =
+    _bottomRight()
 }

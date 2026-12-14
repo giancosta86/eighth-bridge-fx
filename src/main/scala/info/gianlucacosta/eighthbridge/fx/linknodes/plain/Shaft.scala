@@ -1,6 +1,7 @@
 package info.gianlucacosta.eighthbridge.fx.linknodes.plain
 
 import info.gianlucacosta.eighthbridge.fx.{LinkHandle, VertexNode}
+import info.gianlucacosta.helios.fx.geometry.bottomright.HasBottomRight
 import javafx.beans.property.SimpleObjectProperty
 import scalafx.Includes._
 import scalafx.beans.binding.{Bindings, ObjectBinding}
@@ -15,7 +16,7 @@ private class Shaft(
                      onSegmentRightClick: SegmentRightClickHandler,
                      onHandleRightClick: HandleRightClickHandler,
                      onHandleDrag: HandleDragHandler
-                   ) extends Group {
+                   ) extends Group with HasBottomRight {
   val handles: ObjectProperty[List[LinkHandle]] =
     new SimpleObjectProperty[List[LinkHandle]](initialHandles)
 
@@ -123,4 +124,7 @@ private class Shaft(
     }
 
   children.add(handleNodeGroup)
+
+  override def bottomRight: Point2D =
+    handleNodeGroup.bottomRight
 }
