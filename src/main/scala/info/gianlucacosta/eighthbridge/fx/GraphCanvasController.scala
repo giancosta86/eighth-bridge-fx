@@ -16,6 +16,11 @@ class GraphCanvasController {
     _graphCanvas
 
   private[fx] def graphCanvas_=(graphCanvas: GraphCanvas): Unit = {
+    require(
+      _graphCanvas == null || _graphCanvas.eq(graphCanvas),
+      "The controller must not belong to another graph canvas!"
+    )
+
     _graphCanvas =
       graphCanvas
   }
