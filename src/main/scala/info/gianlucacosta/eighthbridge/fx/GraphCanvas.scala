@@ -189,20 +189,30 @@ class GraphCanvas extends Pane with PanContext with ZoomContext {
   protected def render(graphDiff: TimestampedGraphDiff[VisualVertex, VisualLink]): Unit = {
     //println(s"${new java.util.Date}: NOW RENDERING")
 
+    /*
+     * First of all, detect the stale link nodes - rendering links no more in the graph -
+     * and remove them from the internal map of link nodes.
+     */
     val danglingLinkNodesByLink: Map[VisualLink, LinkNode] =
       _linkNodesByLink.filterKeys(graphDiff.removedLinks.contains)
 
     _linkNodesByLink --=
       danglingLinkNodesByLink.keySet
 
-
+    /*
+     * Then, detect the stale vertex nodes - rendering vertexes no more in the graph -
+     * and remove them from the internal map of vertex nodes.
+     */
     val danglingVertexNodesByVertex: Map[VisualVertex, VertexNode] =
       _vertexNodesByVertex.filterKeys(graphDiff.removedVertexes.contains)
 
     _vertexNodesByVertex --=
       danglingVertexNodesByVertex.keySet
 
-
+    /*
+     * For every vertex still not having an associated vertex node,
+     * create such vertex node and register it into the internal map.
+     */
     val addedVertexNodesByVertex: Map[VisualVertex, VertexNode] =
       graphDiff.addedVertexes.map(vertex => {
           val vertexNode =
@@ -215,7 +225,10 @@ class GraphCanvas extends Pane with PanContext with ZoomContext {
     _vertexNodesByVertex ++=
       addedVertexNodesByVertex
 
-
+    /*
+     * For every link still not having an associated link node,
+     * create such link node and register it into the internal map.
+     */
     val addedLinkNodesByLink: Map[VisualLink, LinkNode] =
       graphDiff.addedLinks.map(link => {
           val linkNode =
@@ -228,7 +241,10 @@ class GraphCanvas extends Pane with PanContext with ZoomContext {
     _linkNodesByLink ++=
       addedLinkNodesByLink
 
-
+    /*
+     * For each vertex that was present during the previous rendering,
+     * simply update both its vertex node and the bottomRight group.
+     */
     graphDiff.updatedVertexes.foreach(updatedVertex => {
       val vertexNode =
         _vertexNodesByVertex(updatedVertex)
@@ -239,6 +255,10 @@ class GraphCanvas extends Pane with PanContext with ZoomContext {
       bottomRightGroup.set(vertexNode)
     })
 
+    /*
+     * For each link that was present during the previous rendering,
+     * simply update both its link node and the bottomRight group.
+     */
     graphDiff.updatedLinks.foreach(updatedLink => {
       val linkNode =
         _linkNodesByLink(updatedLink)
@@ -249,48 +269,54 @@ class GraphCanvas extends Pane with PanContext with ZoomContext {
       bottomRightGroup.set(linkNode)
     })
 
-
+    /*
+     * For each new vertex node, add it to the stage
+     * and update the bottomRight group.
+     */
     addedVertexNodesByVertex
       .values
-      .foreach(
-        vertexNodes.children.add(_)
-      )
+      .foreach(vertexNode => {
+        vertexNodes.children.add(vertexNode)
+        bottomRightGroup.set(vertexNode)
+      })
 
+    /*
+     * For each new link node, add it to the stage
+     * and update the bottomRight group.
+     */
     addedLinkNodesByLink
       .values
-      .foreach(
-        linkNodes.children.add(_)
-      )
+      .foreach(linkNode => {
+        linkNodes.children.add(linkNode)
+        bottomRightGroup.set(linkNode)
+      })
 
-
+    /*
+     * For each dangling link node, update the bottomRight group
+     * and, as the last step, remove it from the stage.
+     */
     danglingLinkNodesByLink
       .values
-      .foreach(
-        linkNodes.children.remove(_)
-      )
+      .foreach(linkNode => {
+        bottomRightGroup.remove(linkNode)
+        linkNodes.children.remove(linkNode)
+      })
 
+    /*
+     * For each dangling vertex node, update the bottomRight group
+     * and, as the last step, remove it from the stage.
+     */
     danglingVertexNodesByVertex
       .values
-      .foreach(
-        vertexNodes.children.remove(_)
-      )
+      .foreach(vertexNode => {
+        bottomRightGroup.remove(vertexNode)
+        vertexNodes.children.remove(vertexNode)
+      })
 
-    addedVertexNodesByVertex
-      .values
-      .foreach(bottomRightGroup.set)
-
-    addedLinkNodesByLink
-      .values
-      .foreach(bottomRightGroup.set)
-
-    danglingVertexNodesByVertex
-      .values
-      .foreach(bottomRightGroup.remove)
-
-    danglingLinkNodesByLink
-      .values
-      .foreach(bottomRightGroup.remove)
-
+    /*
+     * Finally, update the canvas size, based on the data
+     * gathered by the bottomRight group.
+     */
     updateSize()
   }
 
