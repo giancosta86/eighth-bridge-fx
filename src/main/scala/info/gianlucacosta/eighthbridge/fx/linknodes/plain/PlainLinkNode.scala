@@ -90,7 +90,7 @@ class PlainLinkNode(graphCanvas: GraphCanvas, initialLink: VisualLink)
     shaft.visible
 
   private def handleRightClickOnShaftSegment(shaftSegmentIndex: SegmentIndex, point: Point2D): Unit = {
-    println(s"%%%%%%%%%%%% YOU HAVE RIGHT-CLICKED ON SEGMENT #${shaftSegmentIndex}")
+    //println(s"%%%%%%%%%%%% YOU HAVE RIGHT-CLICKED ON SEGMENT #${shaftSegmentIndex}")
     controller.addLinkHandle(link(), shaftSegmentIndex, point)
   }
 

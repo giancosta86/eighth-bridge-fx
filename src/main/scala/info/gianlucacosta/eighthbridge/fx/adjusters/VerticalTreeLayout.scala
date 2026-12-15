@@ -55,9 +55,9 @@ class VerticalTreeLayout(
               .map(bandByVertex)
               .sum
 
-          println(s"??????? SUCCESSORS FOR ${vertex}: ${successors}")
+          //println(s"??????? SUCCESSORS FOR ${vertex}: ${successors}")
 
-          println(s"======= JAMMED SUCCESSOR BAND FOR ${vertex}: ${jammedSuccessorBand}")
+          //println(s"======= JAMMED SUCCESSOR BAND FOR ${vertex}: ${jammedSuccessorBand}")
 
           val minGapSpace =
             minHorizontalGap * (successors.size - 1)
@@ -91,9 +91,9 @@ class VerticalTreeLayout(
           (level -> height)
       }
 
-      println(s"%%%%%%%%% VERTEX NODE FOR ${vertex} @ ${level}: ${width} x ${height}")
-      println(s"!!!!!!!!! BAND FOR VERTEX ${vertex}: ${band}")
-      println()
+      //println(s"%%%%%%%%% VERTEX NODE FOR ${vertex} @ ${level}: ${width} x ${height}")
+      //println(s"!!!!!!!!! BAND FOR VERTEX ${vertex}: ${band}")
+      //println()
     }
 
     graph
@@ -211,7 +211,7 @@ class VerticalTreeLayout(
     val aggregateRootBand =
       jammedRootBand + rootSpace
 
-    println(s"*****> AGGREGATE ROOT BAND: ${aggregateRootBand}")
+    //println(s"*****> AGGREGATE ROOT BAND: ${aggregateRootBand}")
 
     require(sortedRootVertexes.toSet == graph.rootVertexes)
 
@@ -240,7 +240,7 @@ class VerticalTreeLayout(
 
     registerMetrics(graphCanvas, actualGraph)
 
-    println(s"*****> MAX HEIGHT BY LEVEL: ${maxHeightByLevel}")
+    //println(s"*****> MAX HEIGHT BY LEVEL: ${maxHeightByLevel}")
 
     positionVertexes(actualGraph)
   }

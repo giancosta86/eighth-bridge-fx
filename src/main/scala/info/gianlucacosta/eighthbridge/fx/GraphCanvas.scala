@@ -75,14 +75,14 @@ class GraphCanvas extends Pane with PanContext with ZoomContext {
     )
 
   graph.onChange { (_, oldValue, newValue) =>
-    println(s"${new java.util.Date}: THE GRAPH PROPERTY HAS CHANGED")
+    //println(s"${new java.util.Date}: THE GRAPH PROPERTY HAS CHANGED")
     //println(s"Old graph: ${oldValue}")
     //println(s"New graph: ${newValue}")
 
     val graphDiff =
       newValue.getDiffSince(oldValue)
 
-    println(s"The GraphDiff is: ${graphDiff}")
+    //println(s"The GraphDiff is: ${graphDiff}")
 
     if (graphDiff.nonEmpty) {
       render(graphDiff)
@@ -132,8 +132,8 @@ class GraphCanvas extends Pane with PanContext with ZoomContext {
     val newHeight =
       bottomRight.y + paddingBottom()
 
-    println(s"${new java.util.Date}:::::::: UPDATING THE SIZE :::::::::::")
-    println(s"Computed new size: ${newWidth}x${newHeight}")
+    //println(s"${new java.util.Date}:::::::: UPDATING THE SIZE :::::::::::")
+    //println(s"Computed new size: ${newWidth}x${newHeight}")
 
     this.setMaxWidth(newWidth)
     this.setMaxHeight(newHeight)
@@ -181,7 +181,7 @@ class GraphCanvas extends Pane with PanContext with ZoomContext {
   }
 
   protected def render(graphDiff: TimestampedGraphDiff[VisualVertex, VisualLink]): Unit = {
-    println(s"${new java.util.Date}: NOW RENDERING")
+    //println(s"${new java.util.Date}: NOW RENDERING")
 
     val danglingLinkNodesByLink: Map[VisualLink, LinkNode] =
       _linkNodesByLink.filterKeys(graphDiff.removedLinks.contains)
