@@ -136,8 +136,13 @@ class GraphCanvas extends Pane with PanContext with ZoomContext {
     //println(s"${new java.util.Date}:::::::: UPDATING THE SIZE :::::::::::")
     //println(s"Computed new size: ${newWidth}x${newHeight}")
 
-    this.setMaxWidth(newWidth)
-    this.setMaxHeight(newHeight)
+    if (newWidth >= minWidth()) {
+      this.setMaxWidth(newWidth)
+    }
+
+    if (newHeight >= minHeight()) {
+      this.setMaxHeight(newHeight)
+    }
 
     this.resize(
       newWidth,
@@ -285,7 +290,6 @@ class GraphCanvas extends Pane with PanContext with ZoomContext {
     danglingLinkNodesByLink
       .values
       .foreach(bottomRightGroup.remove)
-
 
     updateSize()
   }
