@@ -7,7 +7,7 @@ import scalafx.geometry.Point2D
 import scalafx.scene.Group
 
 private class ShaftPolyline(
-                             initialSegmentExtremes: List[Point2D],
+                             initialSegmentEndpoints: List[Point2D],
                              onSegmentRightClick: SegmentRightClickHandler
                            ) extends Group {
   private val segments =
@@ -19,10 +19,10 @@ private class ShaftPolyline(
     segments().foreach(children.add(_))
   }
 
-  val segmentExtremes: ObjectProperty[List[Point2D]] =
-    new SimpleObjectProperty[List[Point2D]](initialSegmentExtremes)
+  val segmentEndpoints: ObjectProperty[List[Point2D]] =
+    new SimpleObjectProperty[List[Point2D]](initialSegmentEndpoints)
 
-  segmentExtremes.onChange {
+  segmentEndpoints.onChange {
     updateSegmentNodes()
   }
 
@@ -30,35 +30,35 @@ private class ShaftPolyline(
 
   private def updateSegmentNodes(): Unit = {
     val shouldCreateSegmentsFromScratch = {
-      (segmentExtremes().size != segments().size + 1) &&
-        !(segmentExtremes().isEmpty && segments().isEmpty)
+      (segmentEndpoints().size != segments().size + 1) &&
+        !(segmentEndpoints().isEmpty && segments().isEmpty)
     }
 
     if (shouldCreateSegmentsFromScratch) {
       segments() =
-        ShaftPolyline.buildSegmentNodesFromExtremes(
-          segmentExtremes =
-            segmentExtremes(),
+        ShaftPolyline.buildSegmentNodesFromEndpoints(
+          segmentEndpoints =
+            segmentEndpoints(),
           onSegmentRightClick =
             onSegmentRightClick
         )
     } else {
-      ShaftPolyline.updateSegmentNodesFromExtremes(
+      ShaftPolyline.updateSegmentNodesFromEndpoints(
         segments =
           segments(),
-        segmentExtremes =
-          segmentExtremes()
+        segmentEndpoints =
+          segmentEndpoints()
       )
     }
   }
 }
 
 private object ShaftPolyline {
-  private def buildSegmentNodesFromExtremes(
-                                         segmentExtremes: List[Point2D],
-                                         onSegmentRightClick: SegmentRightClickHandler
+  private def buildSegmentNodesFromEndpoints(
+                                              segmentEndpoints: List[Point2D],
+                                              onSegmentRightClick: SegmentRightClickHandler
                                        ): List[ShaftSegment] =
-    segmentExtremes
+    segmentEndpoints
       .sliding(2)
       .zipWithIndex
       .map {
@@ -87,24 +87,24 @@ private object ShaftPolyline {
       }
       .toList
 
-  private def updateSegmentNodesFromExtremes(
-                                          segments: List[ShaftSegment],
-                                          segmentExtremes: List[Point2D]
+  private def updateSegmentNodesFromEndpoints(
+                                              segments: List[ShaftSegment],
+                                              segmentEndpoints: List[Point2D]
                                         ): Unit =
     segments
       .zipWithIndex
       .foreach {
         case (segment, index) =>
           segment.startX() =
-            segmentExtremes(index).x
+            segmentEndpoints(index).x
 
           segment.startY() =
-            segmentExtremes(index).y
+            segmentEndpoints(index).y
 
           segment.endX() =
-            segmentExtremes(index + 1).x
+            segmentEndpoints(index + 1).x
 
           segment.endY() =
-            segmentExtremes(index + 1).y
+            segmentEndpoints(index + 1).y
       }
 }

@@ -6,6 +6,7 @@ import info.gianlucacosta.helios.facets.TimestampedPrototype
 import info.gianlucacosta.helios.fx.geometry.bottomright.HasBottomRight
 import scalafx.geometry.Point2D
 
+//TODO! Rename this?
 class LinkHandle extends TimestampedPrototype
   with IntBasedEntity
   with HasCenterSettable

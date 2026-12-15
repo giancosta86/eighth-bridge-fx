@@ -72,7 +72,7 @@ private class Shaft(
       targetVertexNode.height
     )
 
-  private val segmentExtremes: ObjectBinding[List[Point2D]] =
+  private val segmentEndpoints: ObjectBinding[List[Point2D]] =
     Bindings.createObjectBinding[List[Point2D]](
       () =>
         intersectionWithSourceVertexNode().flatMap(intersectionWithSourceVertexNode =>
@@ -92,20 +92,20 @@ private class Shaft(
   visible <==
     Bindings.createBooleanBinding(
       () =>
-        segmentExtremes().nonEmpty,
+        segmentEndpoints().nonEmpty,
 
-      segmentExtremes
+      segmentEndpoints
     )
 
   private val polyline =
     new ShaftPolyline(
-      initialSegmentExtremes =
-        segmentExtremes(),
+      initialSegmentEndpoints =
+        segmentEndpoints(),
       onSegmentRightClick =
         onSegmentRightClick
     ) {
-      segmentExtremes <==
-        Shaft.this.segmentExtremes
+      segmentEndpoints <==
+        Shaft.this.segmentEndpoints
     }
 
   children.add(polyline)
