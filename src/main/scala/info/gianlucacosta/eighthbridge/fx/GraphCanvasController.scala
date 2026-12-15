@@ -10,19 +10,20 @@ import scalafx.geometry.Point2D
  * Controller providing behavior for GraphCanvas
  */
 class GraphCanvasController {
-  private var _graphCanvas: GraphCanvas = _
+  private var _graphCanvas: Option[GraphCanvas] =
+    None
 
   protected[fx] final def graphCanvas: GraphCanvas =
-    _graphCanvas
+    _graphCanvas.get
 
   private[fx] def graphCanvas_=(graphCanvas: GraphCanvas): Unit = {
     require(
-      _graphCanvas == null || _graphCanvas.eq(graphCanvas),
+      _graphCanvas.forall(_.eq(graphCanvas)),
       "The controller must not belong to another graph canvas!"
     )
 
     _graphCanvas =
-      graphCanvas
+      Some(graphCanvas)
   }
 
   protected final def graph: VisualGraph =
