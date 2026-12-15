@@ -2,8 +2,8 @@ package info.gianlucacosta.eighthbridge.fx.controllers.creation
 
 import info.gianlucacosta.eighthbridge.facets.HasName
 import info.gianlucacosta.eighthbridge.fx.{GraphCanvasController, VisualVertex}
-import scalafx.geometry.Point2D
 import info.gianlucacosta.helios.reflection.AnyRefUtils._
+import scalafx.geometry.Point2D
 
 trait CreateVertexWithName
   extends GraphCanvasController {

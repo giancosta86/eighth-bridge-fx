@@ -3,7 +3,6 @@ package info.gianlucacosta.eighthbridge.fx
 import info.gianlucacosta.eighthbridge.fx.facets.{HasCenterSettable, HasDimensionSettable}
 import info.gianlucacosta.helios.entities.IntBasedEntity
 import info.gianlucacosta.helios.facets.TimestampedPrototype
-import info.gianlucacosta.helios.fx.geometry.bottomright.HasBottomRight
 import scalafx.geometry.Point2D
 
 //TODO! Rename this?

@@ -4,12 +4,12 @@ import info.gianlucacosta.eighthbridge.facets.HasLabel
 import info.gianlucacosta.eighthbridge.fx.facets.{HasHandles, HasOptionalCustomLabelCenterSettable}
 import info.gianlucacosta.eighthbridge.fx.linknodes.plain.PlainLinkNode
 import info.gianlucacosta.eighthbridge.fx.{GraphCanvas, VisualLink}
+import info.gianlucacosta.helios.fx.Includes.extendPoint2D
 import info.gianlucacosta.helios.fx.geometry.{Delta2D, Segment}
 import info.gianlucacosta.helios.reflection.AnyRefUtils._
 import scalafx.Includes._
 import scalafx.beans.binding.Bindings
 import scalafx.geometry.Point2D
-import info.gianlucacosta.helios.fx.Includes.extendPoint2D
 
 class LabeledLinkNode(graphCanvas: GraphCanvas, initialLink: VisualLink with HasLabel with HasOptionalCustomLabelCenterSettable)
   extends PlainLinkNode(graphCanvas, initialLink) {

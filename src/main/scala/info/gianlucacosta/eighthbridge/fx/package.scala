@@ -1,9 +1,6 @@
 package info.gianlucacosta.eighthbridge
 
 import info.gianlucacosta.eighthbridge.facets.{HasSelected, HasSelectedSettable}
-import info.gianlucacosta.eighthbridge.fx.facets.HasCenterSettable
-import info.gianlucacosta.helios.fx.Includes.extendPoint2D
-import info.gianlucacosta.helios.fx.geometry.Delta2D
 import info.gianlucacosta.helios.reflection.AnyRefUtils._
 
 package object fx {

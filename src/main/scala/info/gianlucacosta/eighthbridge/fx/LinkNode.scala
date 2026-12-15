@@ -6,7 +6,6 @@ import info.gianlucacosta.helios.fx.geometry.bottomright.HasBottomRight
 import info.gianlucacosta.helios.reflection.AnyRefUtils._
 import javafx.beans.property.SimpleObjectProperty
 import scalafx.Includes._
-import scalafx.geometry.Point2D
 import scalafx.scene.input.MouseEvent
 
 import scala.collection.JavaConversions._
