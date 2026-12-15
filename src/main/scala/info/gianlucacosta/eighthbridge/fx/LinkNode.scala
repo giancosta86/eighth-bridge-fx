@@ -45,6 +45,7 @@ abstract class LinkNode(graphCanvas: GraphCanvas, initialLink: VisualLink)
     )
   }
 
+  //TODO! Can I replace the "initial..." arguments with lazy val properties in the body?
   link() =
     initialLink.asInstanceOf[L]
 
