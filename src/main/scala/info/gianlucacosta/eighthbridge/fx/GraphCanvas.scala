@@ -27,6 +27,7 @@ import scalafx.scene.shape.Rectangle
  * </ul>
  */
 class GraphCanvas extends Pane with PanContext with ZoomContext {
+  //TODO! What about this style? Should I keep it? Should I use it in the styles? Or should I remove it?
   styleClass.add("graph")
 
   val controller =
